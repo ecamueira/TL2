@@ -1,0 +1,671 @@
+\documentclass[a4paper,12pt]{article}
+
+
+\usepackage[spanish]{babel}
+\usepackage{natbib}
+\usepackage{url}
+\usepackage[utf8x]{inputenc}
+\usepackage{amsmath}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\graphicspath{ {img/} }
+\usepackage{parskip}
+\usepackage{fancyhdr}
+\usepackage{vmargin}
+\usepackage[ddmmyy]{datetime}
+\usepackage{anyfontsize}
+\usepackage{xcolor}
+\usepackage{enumitem} % Para personalizar listas
+\usepackage[hidelinks]{hyperref}
+
+\usepackage[utf8]{inputenc}
+\usepackage{tcolorbox}
+
+
+
+
+\usepackage{multicol}
+\setlength{\columnsep}{0.6cm} % Ajusta el espacio entre columnas aquí
+
+
+\usepackage{circuitikz, siunitx}
+
+
+\usepackage{titlesec}
+
+\titleclass{\subsubsubsection}{straight}[\subsubsection]
+\newcounter{subsubsubsection}[subsubsection]
+\renewcommand\thesubsubsubsection{\thesubsubsection.\arabic{subsubsubsection}}
+\titleformat{\subsubsubsection}
+  {\normalfont\normalsize\bfseries}{\thesubsubsubsection}{1em}{}
+\titlespacing*{\subsubsubsection}{0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+
+\setcounter{secnumdepth}{4} % para numerarlas
+\setcounter{tocdepth}{4}    % para que aparezcan en el índice
+\usepackage{caption}
+\captionsetup[table]{name=Tabla}
+\captionsetup{
+  font={small,it}  % Aplica este estilo a todas las captions
+}
+\setlength{\parindent}{1em}
+\captionsetup{justification=centering}
+
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{1pt}{1pt}
+\titlespacing*{\subsection}{0pt}{1pt}{1pt}
+%\titlespacing*{\section}{0pt}{3ex plus 1ex minus .2ex}{1.5ex plus .2ex} % Espacio antes de la sección
+
+\setlength{\abovedisplayskip}{0.8pt} % Espacio antes de la fórmula
+\setlength{\belowdisplayskip}{0.8pt} % Espacio después de la fórmula
+
+\setmarginsrb{1.25 cm}{1.5 cm}{1.25 cm}{1.5 cm}{0 cm}{0 cm}{0 cm}{1 cm}
+\setcounter{section}{0}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% DATOS GENERALES
+
+
+\date{}					% Fecha (automática, no tocar)
+
+\makeatletter
+\let\thetitle\@title
+\let\theauthor\@author
+\let\thedate\@date
+\makeatother
+
+\pagestyle{fancy}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhf{}
+%\lfoot{\thetitle}
+\cfoot{\thepage}
+\usepackage{float}  % Para habilitar [H] en las figuras
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+\begin{center}
+	{\LARGE \underline{\textbf{Circuitos Microelectrónicos (TB068)}}}\\[0.5cm]
+	{\LARGE \textbf{Trabajo Práctico Nº2}}\\[0.5cm]
+    {\LARGE \textbf{Etapas realimentadas}}\\[0.4cm]
+    {\normalsize \textbf{2°C 2025}}\\[.25cm]
+    {\normalsize \textbf{ Cascia, Serena Victoria  - <<107946>>}}\\[.25cm]
+    {\normalsize \textbf{Camueira, Elías - <<110772>>}}\\[.25cm]
+    {\normalsize \textbf{ Donadello, Nicolas  - <<112007>>}}\\[.25cm]
+\end{center}
+
+\section*{Introducción}
+
+
+
+
+
+
+
+\section*{Consideraciones generales}
+
+\section{Etapa con realimentacion negativa}
+Con el fin de explorar la realimentación negativa, se propuso el diseño de un circuito amplificador encabezado por un transistor de efecto de campo MOS de canal N, utilizando el modelo BS170 en configuración de Source Común. El esquemático se puede ver en la figura~\ref{fig:esquematico_placa}.
+
+\begin{figure} [H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{esquematico_placa.png}
+    \caption{Esquemático de la placa utilizada.}
+    \label{fig:esquematico_placa}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+\begin{circuitikz}[american]
+    \draw (0,0) node[ground]{} 
+            to[sV, l=$V_s$] (0,2) % Fuente de señal
+          to[C, l=$C_s$] (3,2);       % Capacitor de entrada
+
+    \draw (3,2) to[R,l=$R_{G1}$] (3,6)
+            (3,2) to[R,l=$R_{G2}$] (3,-2);
+
+
+    \draw (7,1.225) node[nmos, anchor=S](M1){};
+
+    \draw (M1.S) to[R,l=$R_{S}$] (7,-2)
+             %(9,1) to[C,l=$C_S$] (9,-1.5)
+            (M1.D) to[R,l=$R_{D}$] (7,6)
+            (7,3) to[C,l=$C_L$] (14,3)
+            (14,3) to[R,l=$R_{L}$] (14,0)
+            (14,0) node[ground]{}
+            (9,6) to[V, l=$V_{CC}$] (9,4)
+            (5,-2) node[ground]{};
+            %(9,-1.5) node[ground]{};
+
+    \draw (3,-2) -- (7,-2) 
+            (3,6) -- (9,6) 
+            (9,4) node[ground]{} 
+            (3,2) -- (6.5,2); 
+
+            %(7,1) -- (9,1);
+
+
+
+\end{circuitikz}
+
+ \caption{Esquemático del circuito.}
+    \label{fig:circuito}
+\end{figure}
+
+La realimentación sobre este circuito es negativa. Esto se puede ver de la forma en que $R_S$ estabiliza el punto de reposo ante la dispersión del parámetro $k$ del transistor.
+
+
+¿Cómo estabiliza el punto de reposo la realimentación con RE ante dispersión en el
+valor del beta/k del transistor?
+
+ 
+ Analizar la realimentación en señal indentificando qué variable muestrea y cuál suma
+y qué parte del circuito corresponde a cada bloque del sistema realimentado y
+demostrar mediante un análisis de incrementos que la realimentación es negativa. De
+acuerdo con esto, ¿qué parámetro de transferencia del amplificador es el que se
+quiere estabilizar?.
+
+
+
+
+\subsection{Diseño del circuito}
+Dado el circuito presentado, se buscaron los valores necesarios de $R_{G1}$, $R_{G2}$ y $R_S$ para poder maximizar la resistencia de entrada $R_{IN}$ y, a su vez, maximizar la corriente de Drain $I_D$.
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline
+Transistor & $V_{CC}$ [V] & $R_D$ [k$\Omega$] & $R_S$ [k$\Omega$] & $C_L$ & $R_L$ [k$\Omega$] & $R_{G1}/R_{G2}$ [k$\Omega$] (*) \\ \hline
+BS170 & $\pm 12$ & 4,7 & Máx. $I_{DQ}$ & Sí & 4,7 & Máx. $R_i$ (19) \\ \hline
+\end{tabular}
+\caption{Parámetros del circuito (fila 19).}
+\label{tab:fila_19}
+\end{table}
+
+
+Para determinar el punto de operación del transistor, se utilizó el circuito implementado en la figura~\ref{fig:circuito_Q}. Asimismo, se fijaron los valores de las resistencias indicados en la tabla~\ref{tab:fila_19}.
+
+
+
+\begin{figure}[H]
+    \centering
+\begin{circuitikz}[american]
+    
+    \draw (3,2) to[R,l=$R_{G1}$] (3,6)
+            (3,2) to[R,l=$R_{G2}$] (3,-2);
+
+
+
+
+    \draw (7,1.225) node[nmos, anchor=S](M1){};
+
+    \draw (M1.S) to[R,l=$R_{S}$] (7,-2)
+            (M1.D) to[R,l=$R_{D}$] (7,6)
+            (9,6) to[V, l=$V_{CC}$] (9,4)
+            (5,-2) node[ground]{};
+
+    \draw (3,-2) -- (7,-2)  %rb2 --> re
+            (3,6) -- (9,6) % rb1-> rc
+            (9,4) node[ground]{} %rb1 y rc a gnd
+            (3,2) -- (6.5,2); %cs -->pnp 
+
+ % Flechas de corriente manuales
+\draw[-{Latex}, thick, red] (8,5.5) -- (8,3) node[midway, right] {$I_D$};
+\draw[-{Latex}, thick, red] (8,-1.5) -- (8,1) node[midway, right] {$I_S$};
+\draw[-{Latex}, thick, red] (3.5,2.5) -- (5.5,2.5) node[midway, above] {$I_G$};
+\draw[-{Latex}, thick, red] (2,4) -- (2,-1) node[midway, left] {$I_1$};
+
+
+\draw[-{Latex}, thick, black] (7.5,1) -- (7.5,3) node[midway, right] {$V_{DS}$};
+\draw[-{Latex}, thick, black] (6.5,1) -- (6,1.5) node[midway, left] {$V_{GS}$};
+
+\end{circuitikz}
+
+ \caption{Circuito utilizado para determinar el punto Q.}
+    \label{fig:circuito_Q}
+\end{figure}
+
+\subsubsubsection{Análisis del punto de trabajo}
+
+
+En primer lugar, se buscó maximizar $I_{DQ}$. Para ello, se seleccionó el valor mínimo de $R_S$ disponible, obteniéndose $R_S = 470\,\Omega$. Asimismo, se fijó $R_{G1} = 820\,\text{k}\Omega$ con el fin de maximizar la impedancia de entrada $R_{in}$.
+Para asegurar la operación en la región de saturación, se requiere que $V_{GS} > V_T = 2.1\,\text{V}$ (valor tomado de la hoja de datos referencia hoja?????? ). Considerando la curva de transferencia del dispositivo(era esta??????? fuente kelly), se adoptó $V_{GS} = 2.4\,\text{V}$.
+
+\[
+I_D = k \,(V_{GS} - V_T)^2
+\]
+
+Con estos valores se obtiene $I_D = 1.8\,\text{mA}$, dentro del rango esperado de $1$ a $2\,\text{mA}$. Posteriormente, se calcula $V_S = R_S \cdot I_D = 0.86\,\text{V}$.
+
+\begin{equation}
+    V_G = V_{CC} \cdot \frac{R_{G2}}{R_{G1}+R_{G2}}
+    \label{eq:VG}
+\end{equation}
+
+Dado que $I_G = 0$, la tensión de $V_G$ se determina mediante el divisor resistivo formado por $R_{G1}$ y $R_{G2}$, lo que conduce a la ecuación~\ref{eq:VG}. De este modo, se obtiene $V_G = V_{GS} + V_S = 3.26\,\text{V}$. Finalmente, al despejar $R_{G2}$, se obtiene:
+
+
+\begin{equation*}
+    R_{G2} = \frac{V_G \cdot R_{G1}}{V_{CC} - V_G} = 305.6\,\text{k}\Omega
+    \label{eq:RG2}
+\end{equation*}
+
+Luego, se propone normalizar la resistencia $R_{G2}$ obtenida a un valor comercial que pueda emplearse en el laboratorio. De este modo, se seleccionó el valor más cercano, fijándose $R_{G2} = 290\,\text{k}\Omega$. 
+Debido a esta disminucion de la resistencia RG2 al normalizarla, vamos a tener una variacion del punto de reposo. Con lo cual se propone calcular el punto de operacion nuevamente con el nuevo valor de RG2. 
+
+Implementando el teorema de Thevenin sobre la figura~\ref{fig:circuito_Q}, se obtiene el circuito equivalente ilustrado en la figura~\ref{fig:circuito_Q_th}. Asimismo, se utilizó la ecuación~\ref{eq:VG} para determinar $V_G = 3.14\,\text{V}$. Por inspección, se observa que $R_{GG} = R_{G1} \parallel R_{G2} = 214.3\,\text{k}\Omega$.
+
+\begin{figure}[H]
+    \centering
+\begin{circuitikz}[american]
+    
+    \draw (3,2) to[R,l=$R_{GG}$] (3,6) node[circ, name=V6, label=above:$V_{GG}$]{};
+
+    \draw (7,1.225) node[nmos, anchor=S](M1){};
+
+    \draw (7,-2) to[R,l=$R_{S}$]  (M1.S) 
+            (M1.D) to[R,l=$R_D$] (7,6) node[circ, name=V6, label=above:$V_{CC}$]{};
+
+
+    \draw %(3,-2) -- (7,-2)  %rb2 --> re
+            %(3,6) -- (9,6) % rb1-> rc
+            (7,-2) node[ground]{} %rb1 y rc a gnd
+            (3,2) -- (6.5,2); %cs -->pnp 
+
+ % Flechas de corriente manuales
+\draw[-{Latex}, thick, red] (8,5.5) -- (8,3) node[midway, right] {$I_D$};
+\draw[-{Latex}, thick, red] (8,-1.5) -- (8,1) node[midway, right] {$I_S$};
+\draw[-{Latex}, thick, red] (3.5,2.5) -- (5.5,2.5) node[midway, above] {$I_G$};
+
+
+
+\draw[-{Latex}, thick, black] (7.5,1) -- (7.5,3) node[midway, right] {$V_{DS}$};
+\draw[-{Latex}, thick, black] (6.5,1) -- (6,1.5) node[midway, left] {$V_{GS}$};
+
+\end{circuitikz}
+
+ \caption{Circuito utilizado para determinar el punto Q.}
+    \label{fig:circuito_Q_th}
+\end{figure}
+
+
+Posteriormente, se calcula $V_S = V_G - V_{GS} = 0.74\,\text{V}$, considerando a priori $V_{GS} = 2.4\,\text{V}$, dado que esta tensión no varía de manera significativa. Esto se debe a que la corriente hacia el terminal de control ($G$) es nula, por lo que la tensión en el divisor resistivo que genera $V_G$ apenas se ve afectada, manteniéndose $V_{GS}$ casi constante. Con estas consideraciones, se obtiene:
+
+\begin{equation*}
+    I_D = \frac{V_S}{R_S} = 1.56\,\text{mA}
+\end{equation*}
+
+\begin{equation*}
+    V_{DS} = V_D - V_S = V_{CC} - I_D R_D - I_D R_S = 4.65\,\text{V} - 0.74\,\text{V} = 3.9\,\text{V}
+\end{equation*}
+
+Finalmente, se determinan los valores de reposo del dispositivo:
+
+\[
+Q = \{ I_{DQ} = 1.56\,\text{mA};\ V_{GS} = 2.4\,\text{V};\ V_G = 3.14\,\text{V};\ V_S = 0.74\,\text{V};\ V_D = 4.65\,\text{V};\ V_{DS} = 3.9\,\text{V} \}
+\]
+
+Dado que $V_{DS} = 3.9\,\text{V} > V_{DS(sat)} = 0.3\,\text{V}$, se concluye que el transistor opera en la región de saturación.
+
+\subsubsubsection{Analisis en señal}
+
+
+
+
+\begin{figure}[H]
+    \centering
+\begin{circuitikz}[american]
+    \draw (-1,-3) to[sV, l=$V_s$] (-1,0) % Fuente de señal
+          (-1,0) to[R, l=$R_s$] (-1,2)
+          (-1,2) -- (3,2) {}
+        (-1,-3) node[ground] {};  
+
+    \draw (3,2) to[R,l=$R_{GG}$] (3,-3);
+
+
+    \draw (7,1.225) node[nmos, anchor=S](M1){}
+        (7,3) -- (7,2.4);
+
+    \draw (M1.S) to[R,l=$R_{S}$] (7,-3)             
+            (12,3) to[R,l=$R_{D}$] (12,-1)            
+            (16,3) to[R,l=$R_{L}$] (16,-1)
+            (16,-1) node[ground]{}
+            (12,-1) node[ground]{}
+            (3,-3) node[ground]{}
+            (7,-3) node[ground]{};
+
+
+    \draw   (3,2) -- (6.5,2)
+            (7,3) -- (16,3); 
+
+
+
+\end{circuitikz}
+
+ \caption{Esquemático del circuito.}
+    \label{fig:circuito}
+\end{figure}
+
+La transconductancia del NMOS se calcula como:
+
+\[
+g_m = 2 \sqrt{I_D \cdot k} = 0.0112~\frac{\text{A}}{\text{V}}
+\]
+
+Se considera además que:
+
+\[
+r_{gs} \to \infty, \quad r_{ds} \to \infty
+\]
+
+De este modo, la ganancia de tensión se obtiene como:
+
+\begin{equation*}
+A_v = \frac{v_o}{v_{in}} = \frac{-i_d \cdot R_{Da}}{i_d \cdot R_S + i_g \cdot r_{gs}}
+= - \frac{i_d \cdot R_{Da}}{i_d \cdot R_S + \frac{i_d}{g_m \cdot r_{gs}} \cdot r_{gs}}
+= - \frac{g_m \cdot R_{Da}}{1 + g_m \cdot R_S} \approx -4.2
+\end{equation*}
+
+La resistencia de entrada y salida se aproximan como:
+
+\[
+R_{in} = R_{GG}, \quad R_o \approx R_D
+\]
+
+Se puede aproximar $A_{vs} \approx A_v = -4.2$ dado que $R_{in} \gg R_s$.
+
+
+
+\subsection{Mediciones}
+Una vez diseñado el circuito se propuso hacer distintas mediciones con el fin de comprobar el funcionamiento previsto y de identificar los límites de tal funcionamiento.
+El banco de medición se muestra en la figura X. En cada caso se va a modificar la amplitud y frecuencia del generador para un fin en específico.
+
+    \subsubsection{Punto de operacion}
+En primer lugar, es necesario comprobar que el transistor esté operando en el modo para el que se diseñó el circuito (Saturación). A partir de las mediciones con el multímetro se llegaron a los resultados mostrados en la tabla \ref{tab:PQMEDIDO}.
+\begin{table}[h!]
+\centering
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Parámetro} & \textbf{Resultados} & \textbf{Diferencia respecto a los valores analíticos} \\ \hline
+$V_{CC}$ & 11,90 V & 0,8\% \\ \hline
+$V_{DS}$ & 2,97 V  & 27,3\% \\ \hline
+$V_{GS}$ & 2,22 V  & 7,8\% \\ \hline
+$I_{D}$ (Medición Indirecta) & 1,72 mA & 11,5\% \\ \hline
+\end{tabular}
+\caption{Tabla de Punto de Operación medido}
+\label{tab:PQMEDIDO}
+\end{table}
+
+
+
+    \subsubsection{Analisis de señal en frecuencias medias}
+En segundo lugar se midió, utilizando el osciloscopio, el funcionamiento en señal a frecuencias medias. Para ello, se configuró en un generador de señales una senoidal de frecuencia $f$= 10 kHz.
+
+
+\subsubsubsection{Ganacia del circuito $A_v$}
+
+En este caso, se midió primeramente la ganancia del circuito. Para ello, se midió la señal entrada ($V_{IN}$), que fue configurada para ser aproximadamente 50 mV pico, y la de salida $V_{OUT}$, como se puede ver en la figura \ref{fig:med_a_vin_vout}.
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.5\linewidth]{img_med/med_a/med_a_vin_vout.jpeg}
+            \caption{$v_{in}$ vs $v_{o}$ a frecuencias medias}
+            \label{fig:med_a_vin_vout}
+        \end{figure}
+        
+De esta imagen se puede extraer una ganancia aproximada $A_v=-4$, que representa un $4,9\%$ de diferencia respecto al valor predicho.
+
+
+
+
+        \paragraph{Potencia media}
+
+
+        \subsubsubsection{Maxima excursion de la señal de salida $\hat{V}_{OUT_{max}}$}
+Luego, para identificar el límite de tensión de entrada que se puede introducir sin que sea evidente a simple vista una distorsión, se fue aumentando el valor de $\hat{v}_{in_{max}}$ de forma que se pueda encontrar $\hat{v}_{o_{max}}$ sin distorsión.
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.5\linewidth]{img_med/med_a/med_a_max_vo.jpeg}
+            \caption{Caption}
+            \label{fig:med_a_maax_vo}
+        \end{figure}
+\subsubsubsection{Índice de distorsión THD de máxima $V_{OUT}$}
+
+Posteriormente, se buscó medir la distorsión armónica total (THD) de la señal con la máxima señal de salida sin clara distorsión. Este índice se puede calcular utilizando la siguiente expresión:
+
+\begin{equation}
+\text{THD}(\%) = \frac{\sqrt{V_2^2 + V_3^2 + V_4^2 + \cdots + V_n^2}}{V_1} \times 100
+\end{equation}
+
+Siendo $V_n$ los ármonicos de la descomposición por fourier. Para encontrar estos mismos, se utilizó la función MATH del osciloscopio y se llegó a los siguientes resultados (Tabla \ref{tab:tablathd}).
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Armónico} & \textbf{Magnitud (dB)} & \textbf{$V_{\text{pico}}$ [V]} \\
+\hline
+$V_1$ & 3,2  & 1,445 \\
+$V_2$ & -34,0  & 0,020 \\
+$V_3$ & -39,6 & 0,011 \\
+\hline
+\end{tabular}
+\caption{FFT de $V_{OMax}$}
+\label{tab:tablathd}
+\end{table}
+
+A partir de esto, se llegó a que
+
+\%THD=1,58\%
+
+\subsubsubsection{Máxima excursión con capacitor de desacople Source a común.}
+        
+A partir de esta señal de entrada conseguida se agregó un capacitor electrolítico de desacople Source a común. La señal obtenida se puede ver en la figura \ref{fig:med_a_max_vo_sin_rs}.
+        
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.5\linewidth]{img_med/med_a/med_a_max_vo_sin_rs.jpeg}
+            \caption{Máxima excursión con circuito con capacitor de desacople incorporado}
+            \label{fig:med_a_max_vo_sin_rs}
+        \end{figure}
+
+Análogamente a cómo se hizo antes, se volvió a buscar el valor de $\hat{V}_{IN_{max}}$ de forma que se pueda encontrar $\hat{V}_{OUT_{max}}$ sin distorsión con el capacitor de desacople incorporado, se puede ver en la figura \ref{fig:med_a_vi_vo_sin_rs}.  
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.5\linewidth]{img_med/med_a/med_a_vi_vo_sin_rs.jpeg}
+            \caption{Máxima excursión sin distorsión con circuito con capacitor de desacople incorporado}
+            \label{fig:med_a_vi_vo_sin_rs}
+        \end{figure}
+        
+    \subsubsection{Analisis de señal a distintas frecuencias???}
+
+En tercer lugar, se propuso hacer un breve análisis de la respuesta en frecuencia. El objetivo era encontrar las frecuencias de corte superior, $f_{high}$, e inferior $f_{low}$. Para ello, con una $\hat{V}_{IN}$=50 mV, se fue aumentando y disminuyendo la frecuencia de la señal de entrada hasta que se pudo identificar que la señal de salida caía unos 3 dB. 
+De esta forma se llegó a los siguientes resultados:
+
+$f_{low}=9$Hz  y $f_{high}=500k$Hz
+
+
+Con esta información encontrada, se procedió a ver como  eran las señales de salida obtenidas si se introducía una señal de entrada cuadrada a cada una de esas frecuencias, incluyendo las medias. Los  resultados se pueden ver en las figuras \ref{fig:med_a_cuadrada_fh}, \ref{fig:med_a_cuadrada_fm} y \ref{fig:med_a_cuadrada_fl}.
+
+\paragraph{$f_{.}$}
+
+            \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.5\linewidth]{img_med/med_a/med_a_cuadrada_fh.jpeg}
+            \caption{Respuesta a señal cuadrada a frecuencias altas}
+            \label{fig:med_a_cuadrada_fh}
+        \end{figure}
+
+Se puede ver que la señal de salida tiene la forma de un filtro pasa-bajos.
+
+\paragraph{$f_{mid}$}
+            \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.5\linewidth]{img_med/med_a/med_a_cuadrada_fm.jpeg}
+            \caption{Respuesta a señal cuadrada a frecuencias medias}
+            \label{fig:med_a_cuadrada_fm}
+        \end{figure}
+
+
+
+
+
+
+        
+\paragraph{$f_{.}$}
+
+
+
+
+
+
+
+            \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.5\linewidth]{img_med/med_a/med_a_cuadrada_fl.jpeg}
+            \caption{Respuesta a señal cuadrada a frecuencias bajas}
+            \label{fig:med_a_cuadrada_fl}
+        \end{figure}
+
+Se puede ver que la señal de salida tiene la forma de un filtro pasa-altos.
+
+
+
+    
+
+\subsection{Simulaciones}
+
+En este apartado se simulo, utilizando LTspice, el mismo circuito de la figura \ref{fig:circuito} con los valores que se eligieron en el diseño, los cuales se observan en la tabla    \ref{tab:fila_19}.
+Inicialmente, se obtuvieron los valores del punto de operación, volcados en la tabla \ref{tab:punto_q_simulado}.
+
+
+\begin{table}[H]
+\centering
+\begin{tabular}{|c|c|}
+\hline
+\textbf{Nodo / Elemento} & \textbf{Valor} \\ \hline
+$V_{D}$    & 3.9932 V   \\ \hline
+$V_{G}$    & 3.13514 V \\ \hline
+$V_{S}$    & 0.80068 V \\ \hline
+$V_{DS}$    & 3,2 V \\ \hline
+$V_{S}$    & 2,34 V \\ \hline
+$I_{D}$ & 1.70358 mA  \\ \hline
+$I_{S}$ & 1.70358 mA \\ \hline
+$I_{G}$ & 0 A \\ \hline
+\end{tabular}
+\caption{Punto de operación del circuito.}
+\label{tab:punto_q_simulado}
+\end{table}
+
+Luego, se simulo en tiempo, utilizando una $V_{IN}$ senoidal de $50 mV$ pico, con frecuencia $f=10 kHZ$, comparándola con la señal de salida $V_{OUT}$. Esto se puede observar en la figura \ref{fig:sim_vin50mv_vout_f10k}.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{img_sim/sim_a/sim_vin50mv_vout_f10k.png}
+    \caption{Caption}
+    \label{fig:sim_vin50mv_vout_f10k}
+\end{figure}
+
+Finalmente, se simulo en frecuencia, realizando el diagrama de bode del circuito e identificando las frecuencias de corte $f_{low}$ y $f_{high}$. Para esta simulación se agrego un capacitor de $120 pF$en la salida que simulara la punta del osciloscopio. 
+
+
+\begin{comment}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{img_sim/sim_a/sim_resp_en_frec.png}
+    \caption{Caption}
+    \label{fig:sim_resp_en_frec}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{img_sim/sim_a/sim_vin580mv_voutmax_f10k.png}
+    \caption{Caption}
+    \label{fig:sim_vin580mv_voutmax_f10k}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{img_sim/sim_a/sim_vin50mv_vout_con_cs.png}
+    \caption{Caption}
+    \label{fig:sim_vin50mv_vout_con_cs}
+\end{figure}
+
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\linewidth]{img_sim/sim_a/sim_vin580mv_voutmaxpp7_15V_f10k_con_cs.png}
+    \caption{Caption}
+    \label{fig:sim_vin580mv_voutmaxpp7_15V_f10k_con_cs}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{img_sim/sim_a/sim_cuadrada_fm.png}
+    \caption{Caption}
+    \label{fig:sim_cuadrada_fm}
+\end{figure}
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{img_sim/sim_a/sim_cuadrada_fl.png}
+    \caption{Caption}
+    \label{fig:sim_cuadrada_fl}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{img_sim/sim_a/sim_cuadrada_fh.png}
+    \caption{Caption}
+    \label{fig:sim_cuadrada_fh}
+\end{figure}
+
+\end{comment}
+
+\section{Etapa con realimentacion positiva}
+
+En la segunda parte de este trabajo se busca comprender el funcionamiento de un oscilador básico. Para ello, se reemplazó la placa previamente utilizada por una que tuviera un transistor TBJ NPN, que se encontraba polarizado como se muestra en la figura~\ref{fig:circ_osc}. A dicho circuito se le conectó a una red RC, alimentándolo con $V_{CC} = \SI{20}{\volt}$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{circuito_real_pos.png}
+    \caption{Circuito oscilador.}
+    \label{fig:circ_osc}
+\end{figure}
+
+Explicar cualitativamente por qué la señal $v_o$ resulta ser periódica (forma cuasi
+senoidal). Utilizar los conceptos generales de realimentación para demostrar,
+recorriendo el lazo, que la realimentación es positiva. 
+Identificar qué variable
+muestrea y cuál suma y qué parte del circuito corresponde a cada bloque del sistema
+realimentado
+
+ Sin obtener una expresión analítica, justificar a partir del análisis del comportamiento
+de la realimentación, cómo se relaciona aproximadamente la frecuencia de la señal v O
+con los valores de la red RC.
+
+ Simular y obtener mediante PSPICE, la descomposición de Fourier de la señal de salida. Obtener
+de la simulación el porcentaje de distorsión.
+
+ De acuerdo con los resultados (medidos y simulados) ¿Por qué este oscilador se lo utiliza en el
+rango de frecuencias bajas (hasta audio)?.
+
+¿Cuál será el valor mínimo aproximado de Vcc para el cual se detiene la oscilación?.
+
+ ¿Qué ocurre si se desconecta el capacitor de desacople de Emisor?. Justificar.
+
+ Si se reemplaza la red RC formada por tres derivadores, por otra formada por tres integradores,
+¿También oscilará?. ¿A la misma frecuencia?.
+
+
+\subsection{Simulacion}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{img_sim/sim_b/sim_osc.png}
+    \caption{Simulacion del circuito oscilador.}
+    \label{fig:sim_osc}
+\end{figure}
+
+
+\end{document}
